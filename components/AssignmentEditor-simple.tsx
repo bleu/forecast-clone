@@ -54,20 +54,20 @@ export function AssignmentEditor({
     hoursPerDay: '8'
   })
 
-  console.log('🎯 AssignmentEditor render:', {
-    date: dateToString(date),
-    context,
-    assignmentsCount: assignments.length,
-    assignments: assignments.map(a => ({
-      id: a.id,
-      project: projects.find(p => p.id === a.projectId)?.name,
-      member: teamMembers.find(tm => tm.id === a.teamMemberId)?.name,
-      hours: a.hoursPerDay
-    }))
-  })
+
 
   const handleCreate = () => {
     try {
+      // Create the assignment
+      addAssignment({
+        projectId: formData.projectId,
+        teamMemberId: formData.teamMemberId,
+        startDate: new Date(formData.startDate + 'T12:00:00'), // Create at noon to avoid timezone issues
+        endDate: new Date(formData.endDate + 'T12:00:00'),
+        hoursPerDay: parseFloat(formData.hoursPerDay),
+        notes: '',
+        isConfirmed: true
+      })
 
       const projectName = projects.find(p => p.id === formData.projectId)?.name
       const memberName = teamMembers.find(tm => tm.id === formData.teamMemberId)?.name
@@ -93,10 +93,10 @@ export function AssignmentEditor({
         forceRefresh()
       }, 100)
 
-      } catch (error) {
-        toast.error('Failed to create assignment')
-      }  }
-
+    } catch (error) {
+      toast.error('Failed to create assignment')
+    }
+  }
   const handleDelete = (assignmentId: string) => {
     deleteAssignment(assignmentId)
     toast.success('Assignment deleted')

@@ -55,9 +55,7 @@ export function ProjectTimeline({ projects, assignments, teamMembers, currentWee
     
     const totalHours = dayAssignments.reduce((sum, a) => sum + a.hoursPerDay, 0)
     
-    if (dayAssignments.length > 0) {
-      console.log(`⏰ ${format(date, 'yyyy-MM-dd')} hours for project ${projects.find(p => p.id === projectId)?.name}:`, totalHours, 'from', dayAssignments.length, 'assignments')
-    }
+
     
     return totalHours
   }
@@ -68,13 +66,7 @@ export function ProjectTimeline({ projects, assignments, teamMembers, currentWee
       isDateInRange(date, a.startDate, a.endDate)
     )
     
-    console.log(`📅 ${format(date, 'yyyy-MM-dd')} assignments for project ${projects.find(p => p.id === projectId)?.name}:`, dayAssignments.map(a => ({
-      id: a.id,
-      member: teamMembers.find(tm => tm.id === a.teamMemberId)?.name,
-      hours: a.hoursPerDay,
-      startDate: a.startDate.toISOString().split('T')[0],
-      endDate: a.endDate.toISOString().split('T')[0]
-    })))
+
     
     return dayAssignments
   }
