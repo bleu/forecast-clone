@@ -1,0 +1,232 @@
+import { TeamMember, Project, Assignment, Milestone, TimeOff } from '@/types'
+import { addDays, startOfWeek, endOfWeek } from 'date-fns'
+
+// Use current date for realistic sample data
+const today = new Date()
+const currentYear = today.getFullYear()
+const currentMonth = today.getMonth()
+const currentDate = today.getDate()
+
+// Sample data for development
+export const sampleTeamMembers: TeamMember[] = [
+  {
+    id: '1',
+    name: 'Sarah Johnson',
+    email: 'sarah@company.com',
+    role: 'Frontend Developer',
+    capacity: 40,
+    weeklyCapacity: 40,
+    color: '#3b82f6',
+    isActive: true,
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01'),
+  },
+  {
+    id: '2',
+    name: 'Mike Chen',
+    email: 'mike@company.com',
+    role: 'Backend Developer',
+    capacity: 40,
+    weeklyCapacity: 40,
+    color: '#10b981',
+    isActive: true,
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01'),
+  },
+  {
+    id: '3',
+    name: 'Emily Rodriguez',
+    email: 'emily@company.com',
+    role: 'Designer',
+    capacity: 35,
+    weeklyCapacity: 35,
+    color: '#f59e0b',
+    isActive: true,
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01'),
+  },
+  {
+    id: '4',
+    name: 'David Kim',
+    email: 'david@company.com',
+    role: 'Project Manager',
+    capacity: 40,
+    weeklyCapacity: 40,
+    color: '#8b5cf6',
+    isActive: true,
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01'),
+  },
+]
+
+export const sampleProjects: Project[] = [
+  {
+    id: '1',
+    name: 'E-commerce Redesign',
+    client: 'TechCorp',
+    description: 'Complete redesign of the e-commerce platform',
+    // Start a week ago, end in 6 weeks - covers current time
+    startDate: new Date(currentYear, currentMonth, currentDate - 7),
+    endDate: new Date(currentYear, currentMonth, currentDate + 42),
+    status: 'active',
+    color: '#ef4444',
+    tags: ['web', 'design', 'frontend'],
+    budget: { hours: 320 },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '2',
+    name: 'Mobile App Development',
+    client: 'StartupXYZ',
+    description: 'Native mobile app for iOS and Android',
+    // Start next week, end in 3 months
+    startDate: new Date(currentYear, currentMonth, currentDate + 7),
+    endDate: new Date(currentYear, currentMonth + 3, currentDate),
+    status: 'planning',
+    color: '#06b6d4',
+    tags: ['mobile', 'ios', 'android'],
+    budget: { hours: 480 },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '3',
+    name: 'API Integration',
+    client: 'Enterprise Inc',
+    description: 'Third-party API integration and documentation',
+    // Started 3 days ago, ends in 3 weeks - covers current time
+    startDate: new Date(currentYear, currentMonth, currentDate - 3),
+    endDate: new Date(currentYear, currentMonth, currentDate + 21),
+    status: 'active',
+    color: '#84cc16',
+    tags: ['backend', 'api', 'integration'],
+    budget: { hours: 160 },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '4',
+    name: 'Website Maintenance',
+    client: 'Local Business',
+    description: 'Ongoing website maintenance and updates',
+    // Long running project that covers current time
+    startDate: new Date(currentYear, currentMonth - 1, currentDate),
+    endDate: new Date(currentYear, currentMonth + 2, currentDate),
+    status: 'active',
+    color: '#f97316',
+    tags: ['maintenance', 'web'],
+    budget: { hours: 80 },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+]
+
+export const sampleAssignments: Assignment[] = [
+  {
+    id: '1',
+    projectId: '1',
+    teamMemberId: '1',
+    startDate: new Date(currentYear, currentMonth, currentDate - 2),
+    endDate: new Date(currentYear, currentMonth, currentDate + 10),
+    hoursPerDay: 6,
+    notes: 'Frontend development and UI implementation',
+    isConfirmed: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '2',
+    projectId: '1',
+    teamMemberId: '3',
+    startDate: new Date(currentYear, currentMonth, currentDate - 1),
+    endDate: new Date(currentYear, currentMonth, currentDate + 5),
+    hoursPerDay: 4,
+    notes: 'UI/UX design and prototyping',
+    isConfirmed: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '3',
+    projectId: '3',
+    teamMemberId: '2',
+    startDate: new Date(currentYear, currentMonth, currentDate),
+    endDate: new Date(currentYear, currentMonth, currentDate + 14),
+    hoursPerDay: 5,
+    notes: 'API development and testing',
+    isConfirmed: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '4',
+    projectId: '1',
+    teamMemberId: '4',
+    startDate: new Date(currentYear, currentMonth, currentDate - 1),
+    endDate: new Date(currentYear, currentMonth, currentDate + 20),
+    hoursPerDay: 2,
+    notes: 'Project coordination and client communication',
+    isConfirmed: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+]
+
+export const sampleMilestones: Milestone[] = [
+  {
+    id: '1',
+    projectId: '1',
+    name: 'Design Approval',
+    date: new Date(currentYear, currentMonth, currentDate + 7),
+    description: 'Client approval of final designs',
+    isCompleted: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '2',
+    projectId: '1',
+    name: 'Beta Release',
+    date: new Date(currentYear, currentMonth, currentDate + 28),
+    description: 'Beta version ready for testing',
+    isCompleted: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '3',
+    projectId: '3',
+    name: 'API Documentation',
+    date: new Date(currentYear, currentMonth, currentDate + 14),
+    description: 'Complete API documentation',
+    isCompleted: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+]
+
+export const sampleTimeOff: TimeOff[] = [
+  {
+    id: '1',
+    teamMemberId: '1',
+    startDate: new Date(currentYear, currentMonth, currentDate + 14),
+    endDate: new Date(currentYear, currentMonth, currentDate + 18),
+    type: 'vacation',
+    notes: 'Planned vacation',
+    isApproved: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: '2',
+    teamMemberId: '2',
+    startDate: new Date(currentYear, currentMonth, currentDate + 21),
+    endDate: new Date(currentYear, currentMonth, currentDate + 21),
+    type: 'personal',
+    notes: 'Personal day',
+    isApproved: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+]
